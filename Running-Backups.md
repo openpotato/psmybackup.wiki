@@ -38,6 +38,23 @@ Backup-MyFiles -ConfigPath './backup.psd1' -WhatIf
 
 This uses PowerShell's standard preview feature. For everyday use, `-Test` is the clearest option.
 
+## Keep Windows awake during a backup: `-PreventSleep`
+
+On Windows, you can prevent **automatic idle sleep** while a real backup is running:
+
+```powershell
+Backup-MyFiles -ConfigPath './backup.psd1' -PreventSleep
+```
+
+The switch is **optional and off by default**. It is a command parameter, not a setting in `backup.psd1`. PsMyBackup uses the Windows API `SetThreadExecutionState` and releases the execution-state request when the backup finishes, even if it fails. This does not require administrator privileges or change your Windows power plan.
+
++ **Windows:** Supported for real backups; the display can still turn off normally.
++ **Linux:** Not supported. A real backup with `-PreventSleep` reports an error; omit the switch.
++ **`-Test` / `-WhatIf`:** No sleep-prevention request is made during a preview.
+
+> [!IMPORTANT]
+> `-PreventSleep` does **not** prevent a user-initiated shutdown or sleep, reliably override laptop-lid actions, or disable USB selective suspend and an external drive's own power-saving behavior. It cannot protect against a disconnected or failing backup drive.
+
 ## See a readable summary
 
 Enter:
@@ -54,7 +71,7 @@ The `$result` variable stores the outcome for the current PowerShell session. It
 The most useful result values are:
 
 Name | Meaning
---- | ---
+---- | ---
 `Status` | `SUCCESS`, `PARTIAL`, or `FAILED`
 `SnapshotPath` | Full path to the new backup folder, or a proposed path in a preview
 `FilesCopied` | Number of files successfully copied
@@ -70,7 +87,7 @@ Name | Meaning
 ## Understanding the result
 
 Result | What to do
---- | ---
+------ | ---
 `SUCCESS` | Check that the new snapshot contains what you expect; occasionally test restoring a file
 `PARTIAL` | Open the report and find which files or operations had errors; do not assume all data was protected
 `FAILED` | Investigate the cause; the snapshot may be incomplete and should not be relied on

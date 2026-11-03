@@ -139,6 +139,13 @@ Check all of the following:
 
 See [[Retention]] for full rules. A snapshot that was interrupted with `Running` status is not selected for automatic deletion.
 
+## `-PreventSleep` is not supported on this platform
+
+`-PreventSleep` is an optional **Windows-only** parameter. Remove it when running a real backup on Linux. The switch does nothing during `-Test` or `-WhatIf` previews.
+
+If a Windows computer or an external USB backup drive becomes unavailable despite `-PreventSleep`, remember that it only prevents automatic system idle sleep. It does not control laptop-lid actions, USB selective suspend, or a drive enclosure's own power management. Check the power and connectivity of the destination drive. See
+[[Running Backups|Running-Backups]] and [[Limitations and Safety|Limitations-and-Safety]].
+
 ## A scheduled backup does not start
 
 Try `run-backup.ps1` manually first. Check that the scheduler uses PowerShell 7, that its paths are absolute, and that it runs as an account with the required permissions. A drive or network connection visible in your interactive session might not be visible to a background job.

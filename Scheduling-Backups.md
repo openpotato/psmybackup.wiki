@@ -35,6 +35,16 @@ Try running it manually in PowerShell 7:
 
 You should see a success message and the new snapshot path. If not, fix the configuration or permissions before continuing.
 
+### Optional: prevent idle sleep during a Windows scheduled backup
+
+On **Windows only**, you can replace the `Backup-MyFiles` line in `run-backup.ps1` with:
+
+```powershell
+$result = Backup-MyFiles -ConfigPath $configPath -PreventSleep -ErrorAction Stop
+```
+
+This keeps Windows from entering automatic idle sleep while the real backup runs. The request is released when the backup ends, including on failure; no power-plan settings are changed. **Leave the original line unchanged on Linux**, where `-PreventSleep` is not supported. For limitations, see [[Running Backups|Running-Backups]].
+
 ## Windows: Task Scheduler
 
 Windows includes **Task Scheduler**, which can start PowerShell automatically.

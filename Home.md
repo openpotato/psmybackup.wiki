@@ -11,6 +11,7 @@
 + Preview a backup without creating, modifying, or deleting files.
 + Generate a readable backup report and optionally a detailed JSON manifest.
 + Optionally delete older backups using rules you control; **automatic deletion is off by default**.
++ On Windows, optionally prevent automatic idle sleep while a backup runs using `-PreventSleep`.
 + Work with PowerShell 7.5 or later on Windows and Linux.
 
 ## Start here

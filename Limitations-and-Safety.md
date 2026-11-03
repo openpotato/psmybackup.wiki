@@ -29,6 +29,12 @@ PsMyBackup can compare sizes, hashes, and modification times while copying, but 
 
 The files inside a snapshot are directly readable by anyone with access to them. If the files contain personal, confidential, or regulated information, protect the backup disk, destination permissions, and any off-site copies. Disk-level encryption or another suitable storage protection mechanism is separate from PsMyBackup.
 
+## Windows sleep prevention
+
+For long-running backups, `Backup-MyFiles -PreventSleep` can request that Windows **not enter automatic idle sleep** until the backup ends. It is optional, applies only to real backups, and is **not supported on Linux**. The execution-state request is released afterward; PsMyBackup does not modify Windows power plans.
+
+This option does not prevent explicit sleep or shutdown, reliably override laptop-lid actions, or disable USB selective suspend or an external drive's own power management. Make sure an external or network destination remains available for the entire backup. See [[Running Backups|Running-Backups]] for usage.
+
 ## Automatic deletion deserves special care
 
 Retention deletes old snapshots when you explicitly enable it and its rules select them. PsMyBackup checks for recognized snapshot markers and refuses linked entries, but no automated deletion tool can guarantee safety if another program is maliciously changing paths during the operation.
